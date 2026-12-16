@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/modo.json", "destination": "/api" },
+    { "source": "/demo-api/:ruta*", "destination": "/api" }
+  ]
+}
