@@ -1,0 +1,31 @@
+{
+  "name": "sgc-frontend",
+  "version": "1.0.0",
+  "description": "Frontend web del Sistema de Gestión Comercial (SGC) para la empresa de estucos, pintura y graniplast. Consume la API REST SGC_API (ASP.NET Web API + SQL Server).",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node server.js --demo",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "sena",
+    "sgc",
+    "frontend",
+    "material-design",
+    "materialize",
+    "api-rest"
+  ],
+  "author": "Andersson Herrera Moreno (Yohanan08)",
+  "license": "ISC",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@fontsource/roboto": "5.1.1",
+    "express": "4.22.3",
+    "material-icons": "1.13.12"
+  }
+}

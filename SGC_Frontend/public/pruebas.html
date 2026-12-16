@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pruebas funcionales · SGC</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/roboto/latin-400.css">
+  <link rel="stylesheet" href="vendor/roboto/latin-500.css">
+  <link rel="stylesheet" href="vendor/roboto/latin-700.css">
+  <link rel="stylesheet" href="vendor/material-icons/material-icons.css">
+  <link rel="stylesheet" href="vendor/materialize/css/materialize.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina-pruebas">
+  <main class="pruebas">
+    <div class="pruebas-encabezado">
+      <div>
+        <p class="miga">GA3-220501096-AA2-EV02 · Testing del frontend</p>
+        <h1>Pruebas funcionales</h1>
+        <p class="subtitulo">Componentes del frontend y ciclo CRUD de cada interfaz contra <code id="api-actual"></code></p>
+      </div>
+      <div class="pruebas-acciones">
+        <a class="btn-flat waves-effect" href="app.html"><i class="material-icons left">arrow_back</i>Volver</a>
+        <button class="btn waves-effect btn-editar" id="btn-componentes"><i class="material-icons left">widgets</i>Probar componentes</button>
+        <button class="btn waves-effect btn-primario" id="btn-funcionales"><i class="material-icons left">play_arrow</i>Probar interfaces (CRUD)</button>
+      </div>
+    </div>
+
+    <div class="resumen-pruebas">
+      <div class="card"><b id="r-total">0</b><span>Pruebas ejecutadas</span></div>
+      <div class="card ok"><b id="r-ok">0</b><span>Exitosas</span></div>
+      <div class="card fallo"><b id="r-fallo">0</b><span>Fallidas</span></div>
+      <div class="card"><b id="r-tiempo">0 s</b><span>Tiempo total</span></div>
+    </div>
+
+    <section class="card seccion-pruebas">
+      <h2><i class="material-icons">table_view</i>Pruebas de interfaces (CRUD contra SGC_API)<small>crea, consulta, edita y elimina un registro de prueba por tabla</small></h2>
+      <div class="tabla-scroll">
+        <table class="tabla-pruebas">
+          <thead><tr><th>#</th><th>Interfaz</th><th>Pasos (método HTTP)</th><th>Resultado</th></tr></thead>
+          <tbody id="cuerpo-funcionales"><tr><td colspan="4" class="subtitulo">Pulse «Probar interfaces (CRUD)». Los registros de prueba se eliminan al final de cada caso.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="card seccion-pruebas">
+      <h2><i class="material-icons">widgets</i>Pruebas de componentes<small>validación, formato, API y sesión (sin red)</small></h2>
+      <div class="tabla-scroll">
+        <table class="tabla-pruebas">
+          <thead><tr><th>#</th><th>Grupo</th><th>Caso de prueba</th><th>Resultado</th></tr></thead>
+          <tbody id="cuerpo-componentes"><tr><td colspan="4" class="subtitulo">Pulse «Probar componentes».</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="vendor/materialize/js/materialize.min.js"></script>
+  <script type="module" src="js/pruebas.js"></script>
+</body>
+</html>

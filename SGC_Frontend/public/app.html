@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SGC · Estucos &amp; Pinturas</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/roboto/latin-400.css">
+  <link rel="stylesheet" href="vendor/roboto/latin-500.css">
+  <link rel="stylesheet" href="vendor/roboto/latin-700.css">
+  <link rel="stylesheet" href="vendor/material-icons/material-icons.css">
+  <link rel="stylesheet" href="vendor/materialize/css/materialize.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina-app">
+  <!-- Menú lateral -->
+  <aside class="lateral" aria-label="Menú principal">
+    <a class="marca" href="#/inicio">
+      <span class="logo"><i class="material-icons">format_paint</i></span>
+      <span><b>SGC</b><small>Estucos &amp; Pinturas</small></span>
+    </a>
+    <div id="marca-colores"></div>
+    <div class="lateral-menu" role="navigation"><ul id="menu" class="menu"></ul></div>
+    <div class="lateral-pie">
+      <a href="pruebas.html" class="enlace-pruebas"><i class="material-icons">fact_check</i>Pruebas funcionales</a>
+    </div>
+  </aside>
+  <div id="velo" class="velo"></div>
+
+  <!-- Barra superior -->
+  <header class="barra">
+    <button id="btn-menu" class="btn-flat btn-menu" aria-label="Abrir menú"><i class="material-icons">menu</i></button>
+    <h2 id="titulo-barra" class="titulo-barra">Inicio</h2>
+    <div class="barra-derecha">
+      <span id="estado-api" class="estado-api"><i class="material-icons">circle</i><span>Comprobando API…</span></span>
+      <button id="btn-peticiones" class="btn-flat btn-peticiones" title="Peticiones HTTP (frontend ↔ API)" aria-label="Peticiones HTTP" aria-expanded="false"><i class="material-icons">swap_horiz</i><span class="insignia"></span></button>
+      <button id="btn-ajustes" class="btn-flat tooltipped" data-tooltip="Conexión con la API" aria-label="Ajustes"><i class="material-icons">settings</i></button>
+      <div class="usuario">
+        <span id="usuario-avatar" class="avatar"></span>
+        <span class="usuario-datos"><b id="usuario-nombre"></b><small id="usuario-rol"></small></span>
+      </div>
+      <button id="btn-salir" class="btn-flat tooltipped" data-tooltip="Cerrar sesión" aria-label="Cerrar sesión"><i class="material-icons">logout</i></button>
+    </div>
+  </header>
+
+  <!-- Panel de peticiones HTTP -->
+  <aside id="panel-peticiones" class="panel-peticiones" aria-label="Peticiones HTTP"></aside>
+
+  <!-- Contenido -->
+  <main id="vista" class="contenido" tabindex="-1"></main>
+
+  <!-- Formulario Registrar / Editar -->
+  <div id="modal-formulario" class="modal modal-fixed-footer modal-formulario">
+    <form id="form-registro" novalidate onsubmit="return false">
+      <div class="modal-content">
+        <div class="modal-encabezado">
+          <span class="icono-vista"><i class="material-icons" id="form-icono">edit</i></span>
+          <div>
+            <h5 id="form-titulo">Registrar</h5>
+            <code id="form-subtitulo"></code>
+          </div>
+        </div>
+        <div id="form-cuerpo"></div>
+        <p class="nota-requeridos"><b class="req">*</b> Campos obligatorios</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="modal-close btn-flat waves-effect">Cancelar</button>
+        <button type="submit" id="form-guardar" class="btn waves-effect waves-light btn-primario"><i class="material-icons left">save</i>Guardar</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Consultar (detalle de un registro) -->
+  <div id="modal-detalle" class="modal modal-detalle">
+    <div class="modal-content">
+      <div class="modal-encabezado">
+        <span class="icono-vista"><i class="material-icons" id="detalle-icono">visibility</i></span>
+        <div>
+          <h5 id="detalle-titulo">Consultar</h5>
+          <code id="detalle-ruta"></code>
+        </div>
+      </div>
+      <div id="detalle-cuerpo"></div>
+    </div>
+    <div class="modal-footer">
+      <span id="detalle-acciones" class="detalle-acciones"></span>
+      <button class="modal-close btn-flat waves-effect">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- Confirmación -->
+  <div id="modal-confirmar" class="modal modal-pequeno">
+    <div class="modal-content confirmar">
+      <i class="material-icons icono-peligro" id="confirmar-icono">delete_forever</i>
+      <h5 id="confirmar-titulo">Confirmar</h5>
+      <p id="confirmar-mensaje"></p>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-close btn-flat waves-effect">Cancelar</button>
+      <button id="confirmar-aceptar" class="btn waves-effect btn-eliminar"><i class="material-icons left">delete</i> Eliminar</button>
+    </div>
+  </div>
+
+  <!-- Ajustes -->
+  <div id="modal-ajustes" class="modal modal-pequeno">
+    <div class="modal-content">
+      <h5><i class="material-icons left">settings_ethernet</i>Conexión con SGC_API</h5>
+      <p class="subtitulo">URL base de la API publicada por Visual Studio (IIS Express).</p>
+      <div class="input-field">
+        <input id="ajuste-api" type="url" autocomplete="off">
+        <label for="ajuste-api">URL de la API</label>
+      </div>
+      <p id="ajuste-resultado" class="resultado-prueba"></p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-flat waves-effect" id="ajuste-restaurar">Restaurar</button>
+      <button class="btn-flat waves-effect" id="ajuste-probar">Probar</button>
+      <button class="btn waves-effect btn-primario" id="ajuste-guardar">Guardar</button>
+    </div>
+  </div>
+
+  <script src="vendor/materialize/js/materialize.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

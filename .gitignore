@@ -1,0 +1,15 @@
+# Visual Studio / .NET
+.vs/
+bin/
+obj/
+packages/
+*.user
+*.suo
+PublishProfiles/
+# Node
+node_modules/
+npm-debug.log*
+# Otros
+.env
+.DS_Store
+Thumbs.db
