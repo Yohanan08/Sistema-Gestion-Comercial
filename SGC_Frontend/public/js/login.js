@@ -77,8 +77,20 @@ export class PantallaLogin {
       const actual = obtenerApiBase();
       if (modo.demo && !actual.includes('/demo-api')) guardarApiBase(`${window.location.origin}${modo.api}`);
       if (!modo.demo && actual.includes('/demo-api')) guardarApiBase(API_POR_DEFECTO);
+      if (modo.demo) this.#mostrarAccesoDemo();
     } catch { /* servidor sin /modo.json (por ejemplo, Live Server) */ }
     $('#api-actual').textContent = obtenerApiBase();
+  }
+
+  /** Solo en modo demo: botón para entrar con un usuario de prueba. */
+  #mostrarAccesoDemo() {
+    $('#acceso-demo').hidden = false;
+    $('#btn-demo').addEventListener('click', () => {
+      this.correo.value = 'gerente@sgc-estucos.com';
+      this.clave.value = 'demo123';
+      window.M.updateTextFields();
+      this.ingresar();
+    });
   }
 
   #iniciarAjustes() {
